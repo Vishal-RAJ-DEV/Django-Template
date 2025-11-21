@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Chai Stores | Find Your Favorite Chai
+{% endblock title %}
+
+{% block content %}
+    <nav>
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="{% url 'about' %}">👥 About</a>
+        <a href="{% url 'contact' %}">📞 Contact</a>
+        <a href="{% url 'project1_home' %}">🚀 Projects</a>
+    </nav>
+    
+    <main>
+        <div class="store-header">
+            <h1>🏪 Find Chai Stores</h1>
+            <p>Select a chai variety to find stores that sell it</p>
+        </div>
+        
+        <div class="form-container">
+            <form method="post" class="chai-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.chai_varity.id_for_label }}">Choose Chai Variety:</label>
+                    {{ form.chai_varity }}
+                </div>
+                <button type="submit" class="search-button">🔍 Find Stores</button>
+            </form>
+        </div>
+        
+        {% if stores %}
+            <div class="stores-section">
+                <h2>📍 Stores Found</h2>
+                <div class="stores-grid">
+                    {% for store in stores %}
+                        <div class="store-card">
+                            <h3>{{ store.name }}</h3>
+                            <p class="store-location">📍 {{ store.Location }}</p>
+                            <div class="store-details">
+                                <p><strong>Available Chai Varieties:</strong></p>
+                                <ul class="chai-list">
+                                    {% for chai in store.chai_varities.all %}
+                                        <li>{{ chai.name }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% elif request.method == 'POST' %}
+            <div class="no-stores">
+                <p>No stores found for the selected chai variety.</p>
+            </div>
+        {% endif %}
+        
+        <div class="back-button-container">
+            <a href="{% url 'project1_home' %}" class="back-button">← Back to All Projects</a>
+        </div>
+    </main>
+{% endblock content %}

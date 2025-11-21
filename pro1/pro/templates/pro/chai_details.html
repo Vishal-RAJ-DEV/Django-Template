@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}
+{{ chai.name }} | Chai Details
+{% endblock title %}
+
+{% block content %}
+    <nav>
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="{% url 'about' %}">👥 About</a>
+        <a href="{% url 'contact' %}">📞 Contact</a>
+        <a href="{% url 'project1_home' %}">🚀 Projects</a>
+    </nav>
+    <main>
+        <div class="chai-header">
+            <h1>{{ chai.name }}</h1>
+            <p class="chai-description">{{ chai.description }}</p>
+        </div>
+        
+        <div class="chai-image-container">
+            {% if chai.image %}
+                <img src="{{ chai.image.url }}" alt="{{ chai.name }}" class="chai-image">
+            {% endif %}
+        </div>
+        
+        <div class="chai-details-grid">
+            <div class="ingredients-section">
+                <h2>🌿 Ingredients</h2>
+                <ul class="ingredients-list">
+                    {% for ingredient in chai.ingredients.all %}
+                        <li class="ingredient-item">
+                            <span class="ingredient-name">{{ ingredient.name }}</span>
+                            <span class="ingredient-quantity">{{ ingredient.quantity }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="preparation-section">
+                <h2>📝 Preparation Steps</h2>
+                <ol class="preparation-list">
+                    {% for step in chai.preparation_steps.all %}
+                        <li class="preparation-step">{{ step.description }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+        
+        <div class="back-button-container">
+            <a href="{% url 'project1_home' %}" class="back-button">← Back to All Projects</a>
+        </div>
+    </main>
+{% endblock content %}

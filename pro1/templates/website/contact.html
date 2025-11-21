@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}
+Contact | Demo Website
+{% endblock title %}
+
+{% block content %}
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+    <main>
+        <h1>Contact Us</h1>
+        <p>Email: demo@example.com</p>
+    </main>
+{% endblock content %}

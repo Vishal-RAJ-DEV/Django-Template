@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}
+Home | Demo Website
+{% endblock title %}
+
+{% block content %}
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'project1_home' %}">Projects</a>
+    </nav>
+    <main>
+        <h1 >Welcome to the Demo Website</h1>
+        <p>This is the home page of the demo website.</p>
+    </main>
+{% endblock %}

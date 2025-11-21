@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}
+About | Demo Website
+{% endblock title %}
+
+{% block content %}
+    <nav>
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="{% url 'about' %}">👥 About</a>
+        <a href="{% url 'contact' %}">📞 Contact</a>
+    </nav>
+    <main>
+        <div class="about-content">
+            <h1>About Us</h1>
+            <p>Welcome to our amazing demo website! We're passionate about creating exceptional digital experiences that bring value to our users.</p>
+            <p>Our team is dedicated to innovation, quality, and user satisfaction. We believe in the power of technology to transform businesses and lives.</p>
+        </div>
+    </main>
+{% endblock content %}
